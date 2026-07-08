@@ -27,4 +27,5 @@ func Execute() error {
 
 func init() {
 	rootCmd.AddCommand(timelineCmd)
+	rootCmd.AddCommand(incidentsCmd)
 }

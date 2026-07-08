@@ -76,6 +76,8 @@ func (c *Client) PostTimeline(payload TimelinePayload) error {
 	req.Header.Set("Authorization", "Bearer "+c.cfg.APIKey)
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
+	req.Header.Set("X-Statview-Client", "cli")
+	req.Header.Set("User-Agent", "Statview-CLI")
 
 	resp, err := c.http.Do(req)
 	if err != nil {

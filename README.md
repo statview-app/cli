@@ -4,8 +4,8 @@ A small, dependency-free command line tool to interact with the [Statview](https
 API from your terminal, scripts, or CI. Distributed as a single static binary for macOS and Linux
 (Ubuntu) — no PHP or other runtime required on the target machine.
 
-Currently supports posting **timeline events**, mirroring `Statview::postToTimeline()` from the
-[satellite](../satellite) package.
+Supports posting **timeline events**, pushing **custom metrics**, and raising or assigning
+**incidents** from the terminal.
 
 ## Install
 
@@ -137,6 +137,44 @@ The JSON document matches the API body:
 
 ¹ `--code` and `--value` are required together for a single metric, and are
 mutually exclusive with `--json`.
+
+### Incidents
+
+Raise a manual incident on your project, optionally assigning it to a team
+member in the same call. Like metrics, this uses the personal API token
+(`STATVIEW_API_TOKEN`), and the token owner is recorded as the opener. Managing
+incidents requires the incidents feature to be enabled and the token owner to
+have the *manage incidents* permission on the project's team.
+
+```bash
+# open an incident
+statview incidents open --title "Queue backed up" --severity high
+
+# open and assign in one call (by member email or exact name)
+statview incidents open --title "Disk full" --severity critical --assign oncall@example.com
+
+# (re)assign or clear the assignment of an existing incident
+statview incidents assign 42 --to oncall@example.com
+statview incidents assign 42 --unassign
+```
+
+**`incidents open`**
+
+| Flag         | Required | Default  | Description                                       |
+|--------------|----------|----------|---------------------------------------------------|
+| `--title`    | yes      | —        | Incident title                                    |
+| `--severity` | no       | `medium` | `low`, `medium`, `high`, or `critical`            |
+| `--body`     | no       | —        | Description                                       |
+| `--assign`   | no       | —        | Assign to a team member by email or exact name    |
+
+**`incidents assign <incident-id>`**
+
+| Flag         | Required | Default  | Description                                       |
+|--------------|----------|----------|---------------------------------------------------|
+| `--to`       | yes¹     | —        | Team member to assign to, by email or exact name  |
+| `--unassign` | no       | `false`  | Clear the incident assignment                     |
+
+¹ Either `--to` or `--unassign` is required.
 
 ## Upgrading
 
