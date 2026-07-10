@@ -29,6 +29,7 @@ type TimelinePayload struct {
 	Type    PostType `json:"type"`
 	Icon    string   `json:"icon"`
 	Actions []Action `json:"actions"`
+	Tags    []string `json:"tags,omitempty"`
 }
 
 // Client posts events to the Statview API for a configured project.

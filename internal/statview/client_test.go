@@ -40,6 +40,7 @@ func TestPostTimelineRequest(t *testing.T) {
 		Body:  "v1.2 is live",
 		Type:  PostTypeSuccess,
 		Icon:  "✅",
+		Tags:  []string{"deploy", "backend"},
 	})
 	if err != nil {
 		t.Fatalf("PostTimeline() error = %v", err)
@@ -62,6 +63,10 @@ func TestPostTimelineRequest(t *testing.T) {
 	}
 	if _, ok := gotBody["actions"].([]any); !ok {
 		t.Errorf("actions should serialize as an array, got %#v", gotBody["actions"])
+	}
+	gotTags, ok := gotBody["tags"].([]any)
+	if !ok || len(gotTags) != 2 || gotTags[0] != "deploy" || gotTags[1] != "backend" {
+		t.Errorf("tags = %#v, want [deploy backend]", gotBody["tags"])
 	}
 }
 

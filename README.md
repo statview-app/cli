@@ -84,7 +84,8 @@ STATVIEW_API_TOKEN=your-personal-token
 statview timeline post \
   --title "Deploy" \
   --body  "v1.2 is live" \
-  --type  success
+  --type  success \
+  --tag   deploy --tag backend
 ```
 
 ### Flags
@@ -95,6 +96,7 @@ statview timeline post \
 | `--body`  | yes      | —                  | Event body / description                             |
 | `--type`  | no       | `default`          | One of `default`, `info`, `danger`, `warning`, `success` |
 | `--icon`  | no       | the type's emoji   | Override the emoji icon                              |
+| `--tag`   | no       | —                  | Attach a tag; repeatable or comma-separated (`--tag a,b`). Up to 10 tags, 50 characters each |
 
 Each type has a default emoji: `default` 📣, `info` 💁‍♂️, `danger` 🚨, `warning` ⚠️, `success` ✅.
 
